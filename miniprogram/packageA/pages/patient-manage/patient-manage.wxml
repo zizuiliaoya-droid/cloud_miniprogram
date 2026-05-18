@@ -1,0 +1,24 @@
+<view class="patient-page">
+  <view class="patient-list">
+    <view class="patient-item" wx:for="{{patients}}" wx:key="_id"
+      bindtap="{{selectMode ? 'onSelectPatient' : ''}}" data-index="{{index}}">
+      <view class="patient-info">
+        <text class="patient-name">{{item.name}}</text>
+        <text class="patient-phone">{{item.phone}}</text>
+      </view>
+      <view class="patient-actions" wx:if="{{!selectMode}}">
+        <text class="action-btn" catchtap="goToEdit" data-id="{{item._id}}">编辑</text>
+        <text class="action-btn delete" catchtap="onDelete" data-id="{{item._id}}" data-name="{{item.name}}">删除</text>
+      </view>
+      <text class="select-arrow" wx:if="{{selectMode}}">></text>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{!loading && patients.length === 0}}">
+    <text>暂无就诊人，请添加</text>
+  </view>
+
+  <view class="add-btn-wrap">
+    <view class="btn-add" bindtap="goToAdd">+ 添加就诊人</view>
+  </view>
+</view>

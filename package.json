@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "test": "jest",
+    "test:bug-condition": "jest cloudfunctions/__tests__/bug-condition-timezone.test.js --verbose"
+  },
+  "devDependencies": {
+    "fast-check": "^4.7.0",
+    "jest": "^30.3.0",
+    "puppeteer-core": "^24.39.1"
+  }
+}

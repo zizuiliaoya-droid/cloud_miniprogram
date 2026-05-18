@@ -1,0 +1,7 @@
+<view class="shop-page">
+  <view class="placeholder">
+    <text class="placeholder-icon">🛒</text>
+    <text class="placeholder-text">商城即将上线</text>
+    <text class="placeholder-desc">敬请期待</text>
+  </view>
+</view>

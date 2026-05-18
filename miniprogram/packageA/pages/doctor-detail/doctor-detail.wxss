@@ -1,0 +1,79 @@
+.detail-page { background-color: #F5F5F5; min-height: 100vh; }
+.loading-page { display: flex; justify-content: center; padding-top: 200rpx; color: #999; }
+
+/* 头部 */
+.doctor-header {
+  display: flex; padding: 30rpx; background-color: #FFFFFF;
+}
+.doctor-avatar { width: 140rpx; height: 160rpx; border-radius: 12rpx; margin-right: 24rpx; flex-shrink: 0; }
+.doctor-info { flex: 1; }
+.name-row { display: flex; align-items: center; margin-bottom: 10rpx; }
+.doctor-name { font-size: 36rpx; font-weight: bold; color: #333; margin-right: 16rpx; }
+.clinic-badge { font-size: 22rpx; color: #8B1A1A; background-color: #FFF0F0; padding: 4rpx 16rpx; border-radius: 6rpx; }
+.doctor-title { font-size: 26rpx; color: #666; display: block; margin-bottom: 12rpx; }
+.fee-row { display: flex; align-items: center; }
+.fee-label { font-size: 26rpx; color: #666; }
+.fee-value { font-size: 36rpx; color: #8B1A1A; font-weight: bold; }
+
+/* 板块 */
+.section { background-color: #FFFFFF; margin-top: 20rpx; padding: 30rpx; }
+.section-title { display: flex; align-items: center; margin-bottom: 20rpx; font-size: 32rpx; font-weight: bold; color: #333; }
+.title-bar { width: 6rpx; height: 32rpx; background-color: #8B1A1A; margin-right: 16rpx; border-radius: 3rpx; }
+.section-content { font-size: 28rpx; color: #555; line-height: 1.8; white-space: pre-wrap; }
+
+/* 日期选择 */
+.date-scroll { white-space: nowrap; }
+.date-list { display: flex; }
+.date-item {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16rpx 24rpx; margin-right: 16rpx; border-radius: 12rpx;
+  background-color: #F5F5F5; min-width: 120rpx;
+}
+.date-item.selected { background-color: #8B1A1A; }
+.date-item.selected .date-text, .date-item.selected .date-weekday { color: #FFFFFF; }
+.date-item.disabled { opacity: 0.5; }
+.date-text { font-size: 28rpx; color: #333; font-weight: 500; }
+.date-weekday { font-size: 22rpx; color: #666; margin-top: 6rpx; }
+
+/* 时间段 */
+.time-list { margin-top: 24rpx; }
+.time-item {
+  display: flex; align-items: center; padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.time-item.disabled { opacity: 0.5; }
+.time-item.selected .time-text { color: #8B1A1A; font-weight: bold; }
+.time-icon { font-size: 32rpx; margin-right: 16rpx; }
+.time-text { flex: 1; font-size: 28rpx; color: #333; }
+.time-status { font-size: 26rpx; color: #999; }
+.time-status.available { color: #333; }
+.no-schedule { text-align: center; padding: 40rpx 0; }
+.empty-schedule-tip { text-align: center; color: #999; padding: 60rpx 0; font-size: 28rpx; }
+.error-tip { text-align: center; color: #E64340; padding: 60rpx 0; font-size: 28rpx; }
+
+/* 其他医馆 */
+.other-clinic {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 0; border-bottom: 1rpx solid #F0F0F0;
+}
+.other-clinic:last-child { border-bottom: none; }
+.other-clinic-name { font-size: 28rpx; color: #333; }
+.btn-book-link { font-size: 26rpx; color: #8B1A1A; }
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; padding: 20rpx 30rpx; background-color: #FFFFFF;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+.btn-primary-action {
+  flex: 1; background-color: #8B1A1A; color: #FFFFFF;
+  text-align: center; padding: 24rpx 0; border-radius: 50rpx;
+  font-size: 30rpx; font-weight: 500; margin-right: 20rpx;
+}
+.btn-share-action {
+  flex: 1; background-color: #FFFFFF; color: #333;
+  text-align: center; padding: 24rpx 0; border-radius: 50rpx;
+  font-size: 30rpx; border: 2rpx solid #DDDDDD; line-height: normal;
+}

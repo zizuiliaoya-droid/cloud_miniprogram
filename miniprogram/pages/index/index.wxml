@@ -1,0 +1,84 @@
+<view class="index-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="请输入您要搜索的专家" value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="{{3000}}" wx:if="{{banners.length > 0}}">
+    <swiper-item wx:for="{{banners}}" wx:key="_id">
+      <image class="banner-image" src="{{item.imageUrl}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'clinic' ? 'active' : ''}}" bindtap="onTabChange" data-tab="clinic">
+      <text>医馆列表</text>
+    </view>
+    <view class="tab-item {{activeTab === 'doctor' ? 'active' : ''}}" bindtap="onTabChange" data-tab="doctor">
+      <text>医生推荐</text>
+      <view class="tab-underline" wx:if="{{activeTab === 'doctor'}}"></view>
+    </view>
+    <view class="tab-more">查看更多 ></view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar" wx:if="{{activeTab === 'doctor'}}">
+    <view class="filter-item" bindtap="toggleClinicPicker">
+      <text>{{selectedClinicId ? '已选医馆' : '选择医馆'}}</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+    <view class="filter-item" bindtap="toggleSymptomPicker">
+      <text>{{selectedSymptomTag ? selectedSymptomTag : '选择病症'}}</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+  </view>
+
+  <!-- 医馆筛选下拉 -->
+  <view class="picker-dropdown" wx:if="{{showClinicPicker}}">
+    <view class="picker-option" bindtap="onSelectClinic" data-id="">全部医馆</view>
+    <view class="picker-option" wx:for="{{clinics}}" wx:key="_id" bindtap="onSelectClinic" data-id="{{item._id}}">{{item.name}}</view>
+  </view>
+
+  <!-- 病症筛选下拉 -->
+  <view class="picker-dropdown" wx:if="{{showSymptomPicker}}">
+    <view class="picker-option" bindtap="onSelectSymptom" data-tag="">全部病症</view>
+    <view class="picker-option" wx:for="{{symptoms}}" wx:key="_id" bindtap="onSelectSymptom" data-tag="{{item.name}}">{{item.name}}</view>
+  </view>
+
+  <!-- 医生推荐列表 -->
+  <view class="doctor-list" wx:if="{{activeTab === 'doctor'}}">
+    <view class="doctor-card" wx:for="{{doctors}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+      <view class="doctor-info">
+        <image class="doctor-avatar" src="{{item.photo}}" mode="aspectFill" />
+        <view class="doctor-detail">
+          <text class="doctor-name">{{item.name}}</text>
+          <text class="doctor-title">{{item.title}}</text>
+          <view class="doctor-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+      <text class="doctor-desc">擅长：{{item.description}}</text>
+      <view class="doctor-bottom">
+        <text class="doctor-clinic">{{item.clinicName || ''}}</text>
+        <view class="btn-book" catchtap="goToAppointment" data-id="{{item._id}}">立即预约 ></view>
+      </view>
+    </view>
+
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="loading-tip" wx:if="{{!hasMore && doctors.length > 0}}">没有更多了</view>
+    <view class="empty-tip" wx:if="{{!loading && doctors.length === 0}}">暂无专家信息</view>
+  </view>
+
+  <!-- 医馆列表 -->
+  <view class="clinic-list" wx:if="{{activeTab === 'clinic'}}">
+    <view class="clinic-card" wx:for="{{clinics}}" wx:key="_id" bindtap="onSelectClinic" data-id="{{item._id}}">
+      <text class="clinic-name">{{item.name}}</text>
+      <text class="clinic-address">{{item.address}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+<view class="edit-page">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="请输入就诊人姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+  </view>
+  <view class="save-btn-wrap">
+    <view class="btn-save" bindtap="onSave">保存</view>
+  </view>
+</view>

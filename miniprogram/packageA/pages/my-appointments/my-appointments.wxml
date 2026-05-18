@@ -1,0 +1,31 @@
+<view class="appointments-page">
+  <view class="appointment-list">
+    <view class="appointment-card" wx:for="{{appointments}}" wx:key="_id">
+      <view class="card-header">
+        <text class="clinic-name">{{item.clinicName}}</text>
+        <text class="status status-{{item.status}}">
+          {{item.status === 'paid' ? '待就诊' : item.status === 'completed' ? '已完成' : item.status === 'cancelled' ? '已取消' : '待支付'}}
+        </text>
+      </view>
+      <view class="card-body">
+        <image class="doctor-avatar" src="{{item.doctorPhoto}}" mode="aspectFill" wx:if="{{item.doctorPhoto}}" />
+        <view class="appointment-info">
+          <text class="doctor-name">{{item.doctorName}}</text>
+          <text class="appointment-time">{{item.date}} {{item.timeSlot}}</text>
+          <text class="patient-name">就诊人：{{item.patientName}}</text>
+        </view>
+        <text class="fee">¥{{item.fee}}</text>
+      </view>
+      <view class="card-footer" wx:if="{{item.status === 'paid'}}">
+        <view class="btn-cancel-appointment" catchtap="onCancel" data-id="{{item._id}}">取消预约</view>
+      </view>
+      <view class="card-footer" wx:if="{{item.status === 'pending'}}">
+        <view class="btn-cancel-appointment" catchtap="onDelete" data-id="{{item._id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="loading-tip" wx:if="{{!hasMore && appointments.length > 0}}">没有更多了</view>
+  <view class="empty-tip" wx:if="{{!loading && appointments.length === 0}}">暂无预约记录</view>
+</view>

@@ -1,0 +1,17 @@
+{
+  "collectionName": "banners",
+  "displayName": "轮播图管理",
+  "description": "首页轮播图管理",
+  "fields": [
+    { "displayName": "图片", "name": "imageUrl", "type": "Image", "description": "轮播图图片（云存储）" },
+    { "displayName": "标题", "name": "title", "type": "String", "description": "轮播图标题" },
+    { "displayName": "链接类型", "name": "linkType", "type": "Enum", "enumElements": [
+      { "label": "无链接", "value": "none" },
+      { "label": "医生详情", "value": "doctor" },
+      { "label": "外部链接", "value": "url" }
+    ], "description": "点击跳转类型" },
+    { "displayName": "链接ID/URL", "name": "linkId", "type": "String", "description": "跳转目标ID或URL" },
+    { "displayName": "排序", "name": "sort", "type": "Number", "description": "排序值，越小越靠前" },
+    { "displayName": "状态", "name": "status", "type": "Number", "description": "1=启用 0=禁用" }
+  ]
+}

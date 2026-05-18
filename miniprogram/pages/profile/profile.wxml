@@ -1,0 +1,46 @@
+<view class="profile-page">
+  <!-- 用户信息区域 -->
+  <view class="user-header">
+    <!-- 已登录且有昵称 -->
+    <block wx:if="{{isLogin && userInfo.nickName}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <text class="nickname">{{userInfo.nickName}}</text>
+    </block>
+    <!-- 编辑头像和昵称 -->
+    <block wx:if="{{showProfileEditor}}">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{tempAvatarUrl || '/images/tab-profile.png'}}" mode="aspectFill" />
+      </button>
+      <input class="nickname-input" type="nickname" placeholder="请输入昵称" bindinput="onNicknameInput" bindblur="onNicknameInput" value="{{tempNickName}}" />
+      <view class="confirm-btn" bindtap="onConfirmProfile">确认</view>
+    </block>
+    <!-- 未登录 -->
+    <block wx:if="{{!isLogin && !showProfileEditor}}">
+      <view class="avatar default-avatar">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <text class="nickname login-text" bindtap="onLogin">点击登录</text>
+    </block>
+    <!-- 已登录但没有昵称，也没在编辑 -->
+    <block wx:if="{{isLogin && !userInfo.nickName && !showProfileEditor}}">
+      <view class="avatar default-avatar">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <text class="nickname login-text" bindtap="onLogin">设置头像和昵称</text>
+    </block>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToAppointments">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">我的预约</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToPatients">
+      <text class="menu-icon">👥</text>
+      <text class="menu-text">就诊人管理</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+</view>

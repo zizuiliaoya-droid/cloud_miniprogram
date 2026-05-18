@@ -1,0 +1,14 @@
+<view class="symptom-page">
+  <view class="symptom-list">
+    <view
+      class="symptom-item {{selectedMap[item._id] ? 'active' : ''}}"
+      wx:for="{{symptoms}}" wx:key="_id"
+      bindtap="onToggle" data-id="{{item._id}}" data-name="{{item.name}}">
+      <text>{{item.name}}</text>
+      <text class="check-icon" wx:if="{{selectedMap[item._id]}}">✓</text>
+    </view>
+  </view>
+  <view class="bottom-bar">
+    <view class="btn-confirm" bindtap="onConfirm">确认选择 ({{selected.length}})</view>
+  </view>
+</view>

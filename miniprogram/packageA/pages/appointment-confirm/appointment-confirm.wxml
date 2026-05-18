@@ -1,0 +1,54 @@
+<!-- 加载中 -->
+<view class="loading-page" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
+
+<!-- 加载失败 -->
+<view class="error-page" wx:if="{{!loading && loadFailed}}">
+  <text class="error-text">加载预约信息失败</text>
+  <view class="retry-btn" bindtap="retryLoadInfo">点击重试</view>
+</view>
+
+<!-- 正常内容 -->
+<view class="confirm-page" wx:if="{{!loading && !loadFailed && doctor && clinic}}">
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">就诊医馆</text>
+      <text class="info-value">{{clinic.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">医馆地址</text>
+      <text class="info-value address">{{clinic.address}}</text>
+      <view class="nav-btn" bindtap="openNavigation">
+        <text class="nav-icon">📍</text>
+        <text class="nav-text">导航</text>
+      </view>
+    </view>
+    <view class="info-row">
+      <text class="info-label">专家</text>
+      <text class="info-value">{{doctor.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">预约时间</text>
+      <text class="info-value">{{date}} {{timeSlot}}</text>
+    </view>
+  </view>
+
+  <view class="select-card">
+    <view class="select-row" bindtap="selectPatient">
+      <text class="select-label">选择就诊人</text>
+      <text class="select-value">{{selectedPatient ? selectedPatient.name : '请选择'}}</text>
+      <text class="select-arrow">></text>
+    </view>
+    <view class="select-row" bindtap="selectSymptom">
+      <text class="select-label">病症</text>
+      <text class="select-value">{{symptomNames || '请选择'}}</text>
+      <text class="select-arrow">></text>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="btn-submit {{submitting ? 'disabled' : ''}}" bindtap="onSubmit">{{submitting ? '提交中...' : '立即预约'}}</view>
+    <text class="btn-cancel" bindtap="onCancel">取消</text>
+  </view>
+</view>

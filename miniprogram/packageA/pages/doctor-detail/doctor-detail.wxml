@@ -1,0 +1,125 @@
+<view class="detail-page" wx:if="{{doctor}}">
+  <!-- 专家头部信息 -->
+  <view class="doctor-header">
+    <image class="doctor-avatar" src="{{doctor.photo}}" mode="aspectFill" />
+    <view class="doctor-info">
+      <view class="name-row">
+        <text class="doctor-name">{{doctor.name}}</text>
+        <text class="clinic-badge" wx:if="{{currentClinic}}">{{currentClinic.name}}</text>
+      </view>
+      <text class="doctor-title">{{doctor.title}}</text>
+      <view class="fee-row">
+        <text class="fee-label">挂号费：</text>
+        <text class="fee-value">¥{{doctor.feeDisplay}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 擅长 -->
+  <view class="section" wx:if="{{doctor.description}}">
+    <view class="section-title">
+      <view class="title-bar"></view>
+      <text>擅长</text>
+    </view>
+    <text class="section-content">{{doctor.description}}</text>
+  </view>
+
+  <!-- 简介 -->
+  <view class="section" wx:if="{{doctor.brief}}">
+    <view class="section-title">
+      <view class="title-bar"></view>
+      <text>简介</text>
+    </view>
+    <text class="section-content">{{doctor.brief}}</text>
+  </view>
+
+  <!-- 挂号须知 -->
+  <view class="section" wx:if="{{doctor.notice}}">
+    <view class="section-title">
+      <view class="title-bar"></view>
+      <text>挂号须知</text>
+    </view>
+    <text class="section-content">{{doctor.notice}}</text>
+  </view>
+
+  <!-- 选择时间 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="title-bar"></view>
+      <text>选择时间</text>
+    </view>
+
+    <!-- 日期选择 -->
+    <scroll-view class="date-scroll" scroll-x>
+      <view class="date-list">
+        <view
+          class="date-item {{selectedDateIndex === index ? 'selected' : ''}} {{item.status === 'none' || item.status === 'full' ? 'disabled' : ''}}"
+          wx:for="{{dates}}" wx:key="date"
+          bindtap="onDateSelect" data-index="{{index}}">
+          <text class="date-text">{{item.display}}</text>
+          <text class="date-weekday">{{item.weekday}}({{item.status === 'available' ? '有' : item.status === 'full' ? '满' : '无'}})</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 排班加载中 -->
+    <view class="empty-schedule-tip" wx:if="{{scheduleLoading}}">
+      <text>加载排班中...</text>
+    </view>
+
+    <!-- 空状态提示：无排班信息 -->
+    <view class="empty-schedule-tip" wx:if="{{!scheduleLoading && dates.length === 0 && !scheduleLoadFailed}}">
+      <text>暂无排班信息</text>
+    </view>
+
+    <!-- 加载失败提示（可重试） -->
+    <view class="error-tip" wx:if="{{scheduleLoadFailed}}" bindtap="retryLoadSchedules">
+      <text>加载排班失败，点击重试</text>
+    </view>
+
+    <!-- 全部无号提示 -->
+    <view class="empty-schedule-tip" wx:if="{{noScheduleData && dates.length > 0}}">
+      <text>该时间段暂无号源，请关注后续排班更新</text>
+    </view>
+
+    <!-- 时间段选择 -->
+    <view class="time-list" wx:if="{{selectedDateIndex >= 0 && dates[selectedDateIndex].timeSlots.length > 0}}">
+      <view
+        class="time-item {{selectedTimeSlot === item.timeSlot ? 'selected' : ''}} {{!item.available ? 'disabled' : ''}}"
+        wx:for="{{dates[selectedDateIndex].timeSlots}}" wx:key="timeSlot"
+        bindtap="onTimeSelect" data-slot="{{item.timeSlot}}" data-id="{{item._id}}" data-available="{{item.available}}">
+        <text class="time-icon">{{selectedTimeSlot === item.timeSlot ? '✅' : '○'}}</text>
+        <text class="time-text">{{item.timeSlot}}</text>
+        <text class="time-status {{item.available ? 'available' : ''}}">{{item.stopped ? '停诊' : (item.available ? '有号' : '已满')}}</text>
+      </view>
+    </view>
+    <view class="no-schedule" wx:if="{{selectedDateIndex >= 0 && dates[selectedDateIndex].timeSlots.length === 0}}">
+      <text class="text-gray">该日期暂无排班</text>
+    </view>
+  </view>
+
+  <!-- 其他坐诊医馆 -->
+  <view class="section" wx:if="{{otherClinics.length > 0}}">
+    <view class="section-title">
+      <view class="title-bar"></view>
+      <text>其他坐诊医馆</text>
+    </view>
+    <view class="other-clinic" wx:for="{{otherClinics}}" wx:key="_id">
+      <text class="other-clinic-name">{{item.name}}</text>
+      <view class="btn-book-link" bindtap="goToOtherClinic" data-clinic-id="{{item._id}}">立即预约 ></view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="btn-primary-action" bindtap="goToAppointment">立即预约</view>
+    <button class="btn-share-action" open-type="share" bindtap="onShareClick">推荐分享</button>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 140rpx;"></view>
+</view>
+
+<view class="loading-page" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

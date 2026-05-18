@@ -1,0 +1,112 @@
+.profile-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+.user-header {
+  background-color: #8B1A1A;
+  padding: 80rpx 30rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+}
+
+.default-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #CCCCCC;
+}
+
+.avatar-icon {
+  font-size: 60rpx;
+}
+
+.nickname {
+  color: #FFFFFF;
+  font-size: 34rpx;
+  margin-top: 20rpx;
+  font-weight: 500;
+}
+
+.login-text {
+  opacity: 0.9;
+}
+
+.menu-list {
+  margin: 20rpx 30rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  color: #CCCCCC;
+  font-size: 28rpx;
+}
+
+/* 新版头像选择按钮 */
+.avatar-btn {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+  width: 140rpx;
+  height: 140rpx;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+/* 昵称输入框 */
+.nickname-input {
+  color: #FFFFFF;
+  font-size: 32rpx;
+  margin-top: 20rpx;
+  text-align: center;
+  border-bottom: 2rpx solid rgba(255, 255, 255, 0.6);
+  padding: 10rpx 20rpx;
+  width: 300rpx;
+}
+
+/* 确认按钮 */
+.confirm-btn {
+  margin-top: 24rpx;
+  background-color: #FFFFFF;
+  color: #8B1A1A;
+  font-size: 28rpx;
+  padding: 12rpx 60rpx;
+  border-radius: 30rpx;
+  font-weight: 500;
+}

@@ -1,0 +1,10 @@
+{
+  "collectionName": "symptoms",
+  "displayName": "科室管理",
+  "description": "病症/科室分类管理",
+  "fields": [
+    { "displayName": "科室名称", "name": "name", "type": "String", "isRequired": true, "description": "科室名称" },
+    { "displayName": "分类", "name": "category", "type": "String", "description": "分类" },
+    { "displayName": "排序", "name": "sort", "type": "Number", "description": "排序值，越小越靠前" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "collectionName": "clinics",
+  "displayName": "医馆管理",
+  "description": "医馆信息管理",
+  "fields": [
+    { "displayName": "医馆名称", "name": "name", "type": "String", "isRequired": true, "description": "医馆名称" },
+    { "displayName": "地址", "name": "address", "type": "String", "isRequired": true, "description": "医馆地址" },
+    { "displayName": "纬度", "name": "latitude", "type": "Number", "description": "地图纬度" },
+    { "displayName": "经度", "name": "longitude", "type": "Number", "description": "地图经度" },
+    { "displayName": "电话", "name": "phone", "type": "String", "description": "联系电话" }
+  ]
+}

@@ -1,0 +1,19 @@
+.patient-page { min-height: 100vh; background-color: #F5F5F5; }
+.patient-list { padding: 20rpx 30rpx; }
+.patient-item {
+  display: flex; align-items: center; background-color: #FFFFFF;
+  padding: 30rpx; border-radius: 12rpx; margin-bottom: 16rpx;
+}
+.patient-info { flex: 1; }
+.patient-name { font-size: 32rpx; color: #333; font-weight: 500; display: block; }
+.patient-phone { font-size: 26rpx; color: #999; margin-top: 8rpx; display: block; }
+.patient-actions { display: flex; }
+.action-btn { font-size: 26rpx; color: #8B1A1A; margin-left: 30rpx; }
+.action-btn.delete { color: #999; }
+.select-arrow { color: #CCC; font-size: 28rpx; }
+.empty-tip { text-align: center; padding: 80rpx 0; color: #999; font-size: 28rpx; }
+.add-btn-wrap { padding: 40rpx 30rpx; }
+.btn-add {
+  background-color: #8B1A1A; color: #FFFFFF; text-align: center;
+  padding: 24rpx 0; border-radius: 50rpx; font-size: 30rpx;
+}

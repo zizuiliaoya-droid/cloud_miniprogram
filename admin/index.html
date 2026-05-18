@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; img-src * data: blob:; connect-src *;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脉和堂管理后台</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f6fa;color:#333}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1a6b3c,#2d9e5f)}
+.login-box{background:#fff;border-radius:12px;padding:40px;width:360px;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.login-logo{text-align:center;margin-bottom:28px}
+.login-logo h1{font-size:22px;color:#1a6b3c;margin-top:8px}
+.login-logo p{font-size:13px;color:#999;margin-top:4px}
+.fi{margin-bottom:16px}
+.fi label{display:block;font-size:13px;color:#666;margin-bottom:6px}
+.fi input{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none;transition:border-color .2s}
+.fi input:focus{border-color:#1a6b3c}
+.btn-login{width:100%;padding:12px;background:#1a6b3c;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer}
+.btn-login:hover{background:#155c32}
+.login-err{color:#e74c3c;font-size:13px;text-align:center;margin-top:10px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:200px;background:#1a6b3c;flex-shrink:0;display:flex;flex-direction:column}
+.sb-logo{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo h2{color:#fff;font-size:16px}
+.sb-logo p{color:rgba(255,255,255,.6);font-size:12px;margin-top:2px}
+.sb-nav{flex:1;padding:12px 0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;color:rgba(255,255,255,.75);cursor:pointer;transition:all .2s;font-size:14px}
+.nav-item:hover,.nav-item.active{background:rgba(255,255,255,.15);color:#fff}
+.nav-item .ni{font-size:18px;width:20px;text-align:center}
+.sb-foot{padding:16px;border-top:1px solid rgba(255,255,255,.1)}
+.btn-logout{width:100%;padding:8px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;border-radius:6px;cursor:pointer;font-size:13px}
+.btn-logout:hover{background:rgba(255,255,255,.2)}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:#fff;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.topbar h3{font-size:16px}
+.content{flex:1;padding:24px;overflow-y:auto}
+.card{background:#fff;border-radius:10px;padding:20px;margin-bottom:20px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:600}
+.btn{padding:8px 16px;border-radius:6px;border:none;cursor:pointer;font-size:13px;transition:all .2s;display:inline-flex;align-items:center;gap:4px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-g{background:#1a6b3c;color:#fff}.btn-g:hover{background:#155c32}
+.btn-b{background:#3498db;color:#fff}.btn-b:hover{background:#2980b9}
+.btn-r{background:#e74c3c;color:#fff}.btn-r:hover{background:#c0392b}
+.btn-gray{background:#f0f0f0;color:#666}.btn-gray:hover{background:#e0e0e0}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-outline{background:transparent;border:1px solid #1a6b3c;color:#1a6b3c}.btn-outline:hover{background:#1a6b3c;color:#fff}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f8f9fa;padding:10px 12px;text-align:left;color:#666;font-weight:500;border-bottom:1px solid #eee;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+tr:hover td{background:#fafafa}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px}
+.tag-g{background:#e8f5e9;color:#2e7d32}
+.tag-r{background:#fce4ec;color:#c62828}
+.tag-b{background:#e3f2fd;color:#1565c0}
+.tag-gray{background:#f5f5f5;color:#757575}
+.tag-o{background:#fff3e0;color:#e65100}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:13px;color:#666}
+.fg input,.fg select,.fg textarea{padding:9px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#1a6b3c}
+.fg textarea{resize:vertical;min-height:80px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.fgrid .full{grid-column:1/-1}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:12px;width:560px;max-width:95vw;max-height:90vh;display:flex;flex-direction:column}
+.modal-lg{width:720px}
+.modal-hd{padding:18px 20px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between}
+.modal-hd h4{font-size:15px}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:#999;line-height:1}
+.modal-bd{padding:20px;overflow-y:auto;flex:1}
+.modal-ft{padding:14px 20px;border-top:1px solid #eee;display:flex;justify-content:flex-end;gap:10px}
+.sbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.sbar input,.sbar select{padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none}
+.sbar input:focus,.sbar select:focus{border-color:#1a6b3c}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 6px rgba(0,0,0,.06);display:flex;align-items:center;gap:16px}
+.stat-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.stat-info p{font-size:13px;color:#999}
+.stat-info h3{font-size:26px;font-weight:700;color:#333;margin-top:2px}
+.loading{text-align:center;padding:40px;color:#999;font-size:14px}
+.empty{text-align:center;padding:40px;color:#bbb;font-size:14px}
+.pgn{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:16px;font-size:13px;color:#666}
+.pgn button{padding:5px 10px;border:1px solid #ddd;border-radius:4px;cursor:pointer;background:#fff}
+.pgn button:hover,.pgn button.active{background:#1a6b3c;color:#fff;border-color:#1a6b3c}
+.pgn button:disabled{opacity:.4;cursor:not-allowed}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.slot{border:1px solid #eee;border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.slot.ok{border-color:#4caf50;background:#f1f8e9}
+.slot.ok:hover{background:#dcedc8}
+.slot.full{border-color:#ef9a9a;background:#fce4ec}
+.slot.off{border-color:#bdbdbd;background:#f5f5f5;opacity:.7}
+.slot-time{font-size:12px;font-weight:600;color:#333}
+.slot-st{font-size:11px;margin-top:3px}
+@media(max-width:768px){
+  .sidebar{width:56px}.sb-logo p,.nav-item span,.sb-foot{display:none}
+  .nav-item{justify-content:center;padding:14px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- 登录 -->
+  <div v-if="!token" class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <div style="font-size:44px">🏥</div>
+        <h1>脉和堂管理后台</h1>
+        <p>中医馆内容管理系统</p>
+      </div>
+      <div class="fi"><label>用户名</label><input v-model="lf.u" placeholder="请输入用户名" @keyup.enter="login" /></div>
+      <div class="fi"><label>密码</label><input v-model="lf.p" type="password" placeholder="请输入密码" @keyup.enter="login" /></div>
+      <button class="btn-login" @click="login" :disabled="lLoading">{{ lLoading?'登录中...':'登 录' }}</button>
+      <p class="login-err" v-if="lErr">{{ lErr }}</p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div v-else class="layout">
+    <div class="sidebar">
+      <div class="sb-logo"><h2>🏥 脉和堂</h2><p>管理后台</p></div>
+      <nav class="sb-nav">
+        <div v-for="n in navs" :key="n.k" class="nav-item" :class="{active:page===n.k}" @click="page=n.k">
+          <span class="ni">{{n.i}}</span><span>{{n.l}}</span>
+        </div>
+      </nav>
+      <div class="sb-foot"><button class="btn-logout" @click="logout">退出登录</button></div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <h3>{{ navs.find(n=>n.k===page)?.l }}</h3>
+        <span style="font-size:13px;color:#999">欢迎，{{ username }}</span>
+      </div>
+      <div class="content">
+        <overview-page v-if="page==='overview'" :api="api"></overview-page>
+        <doctors-page v-if="page==='doctors'" :api="api"></doctors-page>
+        <clinics-page v-if="page==='clinics'" :api="api"></clinics-page>
+        <symptoms-page v-if="page==='symptoms'" :api="api"></symptoms-page>
+        <banners-page v-if="page==='banners'" :api="api"></banners-page>
+        <schedules-page v-if="page==='schedules'" :api="api"></schedules-page>
+        <appointments-page v-if="page==='appointments'" :api="api"></appointments-page>
+        <refunds-page v-if="page==='refunds'" :api="api"></refunds-page>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

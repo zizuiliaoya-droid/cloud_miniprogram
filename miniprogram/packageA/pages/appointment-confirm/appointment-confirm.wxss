@@ -1,0 +1,39 @@
+.confirm-page { min-height: 100vh; background-color: #F5F5F5; }
+
+.info-card, .select-card {
+  background-color: #FFFFFF; margin-bottom: 20rpx;
+}
+.info-row, .select-row {
+  display: flex; align-items: center; padding: 30rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.info-label, .select-label { font-size: 28rpx; color: #333; width: 160rpx; flex-shrink: 0; }
+.info-value, .select-value { flex: 1; font-size: 28rpx; color: #333; text-align: right; }
+.address { font-size: 26rpx; }
+.select-value { color: #999; }
+.select-arrow { color: #CCC; margin-left: 10rpx; font-size: 28rpx; }
+
+.nav-btn {
+  display: flex; flex-direction: column; align-items: center;
+  margin-left: 20rpx; color: #8B1A1A;
+}
+.nav-icon { font-size: 36rpx; }
+.nav-text { font-size: 20rpx; }
+
+.bottom-actions {
+  padding: 60rpx 30rpx 40rpx; display: flex; flex-direction: column; align-items: center;
+}
+.btn-submit {
+  width: 100%; background-color: #8B1A1A; color: #FFFFFF;
+  text-align: center; padding: 28rpx 0; border-radius: 12rpx;
+  font-size: 32rpx; font-weight: 500;
+}
+.btn-cancel {
+  margin-top: 30rpx; font-size: 28rpx; color: #999;
+}
+
+.loading-page { display: flex; justify-content: center; padding-top: 200rpx; color: #999; }
+.error-page { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; }
+.error-text { font-size: 28rpx; color: #999; margin-bottom: 30rpx; }
+.retry-btn { font-size: 28rpx; color: #8B1A1A; padding: 16rpx 40rpx; border: 1rpx solid #8B1A1A; border-radius: 8rpx; }
+.btn-submit.disabled { opacity: 0.6; }
